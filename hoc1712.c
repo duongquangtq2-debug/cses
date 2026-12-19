@@ -1,64 +1,73 @@
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
-
-char danhsach[105][20];
-int nhuan(int y)
-{
-    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
-}
-
-int check1(int y, int m, int d)
-{
-    if (y < 1 || m < 1 || m > 12 || d < 1)
-        return 0;
-    int days[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    if (nhuan(y))
-        days[2] = 29;
-    return d <= days[m];
-}
-
-int check(char x[])
-{
-    int y, m, d;
-    sscanf(x, "%d-%d-%d", &y, &m, &d);
-    return check1(y, m, d);
-}
-
 int cmp(const void *a, const void *b)
 {
-    char *x = (char *)a;
-    char *y = (char *)b;
-    return strcmp(x, y);
+    int x = *(int *)a;
+    int y = *(int *)b;
+    return (x < y) - (x > y);
 }
+typedef struct
+{
+    char ten[35];
+    int thang;
+    int hoa;
+    int thua;
+    int banthang;
+    int banthua;
+    int diem;
+} chiso;
+
+chiso doi[25];
+int diem[25];
 int main()
 {
-    int n, stt = 0;
+    int n;
     scanf("%d", &n);
-    getchar();
     for (int i = 0; i < n; i++)
     {
-        char ngaythang[20];
-        fgets(ngaythang, sizeof(ngaythang), stdin);
-        ngaythang[strcspn(ngaythang, "\n")] = '\0';
-        if (check(ngaythang))
+        scanf("%s", doi[i].ten);
+    }
+    for (int i = 0; i < n * (n - 1) / 2; i++)
+    {
+        int a, b, x, y;
+        scanf("%d %d %d %d", &a, &b, &x, &y);
+        a--;
+        b--;
+        if (x > y)
         {
-            for (int j = 0; j < 20; j++)
-            {
-                danhsach[stt][j] = ngaythang[j];
-            }
-            stt++;
+            doi[a].thang++;
+            doi[b].thua++;
+        }
+        else if (x < y)
+        {
+            doi[b].thang++;
+            doi[a].thua++;
+        }
+        else
+        {
+            doi[a].hoa++;
+            doi[b].hoa++;
         }
     }
-    if (stt < 2)
+
+    for (int i = 0; i < n; i++)
     {
-        printf("NaN");
-        return 0;
+        int x = doi[i].thang * 3 + doi[i].hoa;
+        doi[i].diem = x;
+        diem[i] = x;
     }
 
-    qsort(danhsach, stt, sizeof(danhsach[0]), cmp);
+    qsort(diem, n, sizeof(diem[0]), cmp);
+    for (int stt = 0; stt < 3; stt++)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            if (doi[i].diem == diem[stt])
+            {
+                printf("%s %d\n", doi[i].ten, doi[i].diem);
+            }
+        }
+    }
 
-    printf("%s\n", danhsach[0]);
-    printf("%s\n", danhsach[stt - 1]);
     return 0;
 }
