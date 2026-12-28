@@ -7,15 +7,7 @@
 
 using namespace std;
 
-string noiDung = R"(Our technical campus is located east of the city centre. The campus is modern and safe, and visitors enter at the west gate beside the Library.
-
-There are many great facilities here. For example, in the north, you can find the Computer Lab with 60 computers and the Robotics & Electronics Space for student demonstrations.
-
-In the centre is the Innovation Center, which has project rooms and student displays. Beside it, there is a Student Project Area open until 8:00 p.m.
-
-In the south, you can see the Mechanical Workshop. It is a large, noisy practical area, and it is much noisier than the Library, which offers quiet study space and 20 group tables.
-
-In my opinion, the most useful place is the Library because students can study quietly and work together at the group tables.)";
+string noiDung = R"(Hi guys! We’re having a small picnic this weekend to celebrate the end of our exams, and I can’t wait to relax together. We’re going to play some fun board games, listen to music, and eat snacks. Meet at the Central Park main gate this Sunday, May 10th, at 3:00 PM. Don’t forget to wear comfortable clothes! Bring your favorite drinks and lots of energy. See you all there, and please let me know if you can make it!)";
 
 void goMotKyTu(char c)
 {
@@ -60,8 +52,9 @@ int main()
 
     random_device rd;
     mt19937 gen(rd());
-    uniform_int_distribution<> distPhim(40, 120);
-    uniform_int_distribution<> distDauCau(150, 300);Visible Buildings Queries
+    // Đã giảm 3 lần thời gian delay (tốc độ x3)
+    uniform_int_distribution<> distPhim(13, 40);
+    uniform_int_distribution<> distDauCau(50, 100);
 
     for (char c : noiDung)
     {
