@@ -7,7 +7,7 @@
 
 using namespace std;
 
-string noiDung = R"(Hi guys! We’re having a small picnic this weekend to celebrate the end of our exams, and I can’t wait to relax together. We’re going to play some fun board games, listen to music, and eat snacks. Meet at the Central Park main gate this Sunday, May 10th, at 3:00 PM. Don’t forget to wear comfortable clothes! Bring your favorite drinks and lots of energy. See you all there, and please let me know if you can make it!)";
+string noiDung = R"(Hi guys! We can't wait to invite you to our Robotics Project Demo to celebrate the completion of our eight-week student project. The event is on Friday, 20 November, at 3:00 p.m. We're meeting at 2:45 p.m. at the Innovation Center entrance so we can walk in together. There'll be a live robot demonstration and a short design talk. Then it's time for visitors to try the simple controls! Please bring your student card and a notebook. We'll also upload photos after the event, so you won't miss anything. It'll be really exciting! See you there!)";
 
 void goMotKyTu(char c)
 {
@@ -52,9 +52,9 @@ int main()
 
     random_device rd;
     mt19937 gen(rd());
-    // Đã giảm 3 lần thời gian delay (tốc độ x3)
-    uniform_int_distribution<> distPhim(13, 40);
-    uniform_int_distribution<> distDauCau(50, 100);
+    // Tăng tốc độ x5 (tức x15 so với ban đầu)
+    uniform_int_distribution<> distPhim(3, 8);
+    uniform_int_distribution<> distDauCau(10, 20);
 
     for (char c : noiDung)
     {
