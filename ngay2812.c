@@ -1,16 +1,12 @@
 #include <stdio.h>
-#include <stdlib.h>
-#define maxn 100005
-typedef struct
-{
-
-} sinhvien;
 
 int main()
 {
-    int *x = (int *)malloc(maxn * sizeof(int));
-    if (x == NULL)
-        return 0;
-    free(x);
+    if (fopen("input.inp", "r"))
+    {
+        freopen("input.inp", "r", stdin);
+        freopen("output.out", "w", stdout);
+    }
+
     return 0;
 }
